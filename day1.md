@@ -100,5 +100,6 @@ ________________________________________________________________________________
 
 
 7. In which SDLC phase should a tester first join? Why?
+
    In requirement analysis, so unclear or missing requirements are caught early, when they're cheapest to fix.
  
