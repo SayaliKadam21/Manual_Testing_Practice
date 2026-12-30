@@ -3,40 +3,25 @@
 ## Test scenarios and test cases
 
 1. Write 10 scenarios for checkout.
-   1) Verify checkout with valid items in the cart                                                                           
-   2) Verify adding and selecting delivery address                                                                                           
+   1) Verify checkout with valid items in the cart                                                                            
+   2) Verify adding and selecting delivery address                                                                                            
    3) Verify payment with each method (card, UPI, net banking, cash on delivery)                   
    4) Verify applying valid coupon                                                                                 
    5) Verify the total amount, including tax, delivery charge and discount                                                                      
-   6) Verify order confirmation with an order ID after successful payment                                                                          7) Verify confirmation email or SMS after the order
+   6) Verify order confirmation with an order ID after successful payment                                                                          
+   7) Verify confirmation email or SMS after the order
    8) Verify checkout with an empty cart                                                                                                 
-   9) Verify error message when required address fields are empty                                                                   
+   9) Verify error message when required address fields are empty                                                                    
   10) Verify that clicking "Pay" twice doesn't charge twice                                                                                                                  
    
 
 2. Turn 3 of them into test cases: ID, title, precondition, steps, test data, expected result.
 
- |  Test ID   |     Title         |       Precondition          |          Steps             |     Test data       |    Expected result
- |------------|-------------------|-----------------------------|----------------------------|---------------------|----------------------
-   TC_CHK_01    Verify applying     User is logged in, the            1.Open the cart            Coupon: SAVE10      A discount of ₹100 is 
-                a valid coupon      cart total is ₹1,000, and         2.Click "Checkout"                             applied, and the total     
-                at checkout         coupon SAVE10 (10% off)           3.Enter the coupon code                        becomes ₹900                                                   is active                         4.Click "Apply"                                (assuming no tax or                                                                                                                             delivery charge)           -------------------------------------------------------------------------------------------------------------------------------------------
-  TC_CHK_002   Verify error message  User is logged in, has an        1.Open the cart           Name: Test User,        "Enter PIN code"                                                                                                                                 message is shown, and 
-                                                                                                                         the user stays on the                                                                                                                           address page
-               when a required       item in the cart and             2.Click "Checkout"        Phone: 9999999999,                              
-               address field is      has no saved address             3.Fill in all address     Address: 12 Test Street,                                                                                                fields except PIN       City: Pune,                    
-                                                                        code empty              PIN code: blank
-                                                                      4.Click "Continue"                                                        ----------------------------------------------------------------------------------------------------------------------------------------------    TC_CHK_003   Verify payment       User is logged in, has an         1.Open the cart and        Test card number from    A "Card expired"                                                                                                                                message is shown,
-               fails with an        item in the cart and a saved        click "Checkout"         the payment gateway,     no money is deducted  
-               expired card         address, and the site uses        2.Select the saved         expiry: 01/24, CVV: 123  and no order is   
-                                    a test payment gateway              address                                           created
-                                                                      3.Select "Card" as the 
-                                                                        payment method
-                                                                      4.Enter the card details
-                                                                      5.Click "Pay"
-----------------------------------------------------------------------------------------------------------------------------------------------
-
-
+| Test ID | Title | Precondition | Steps | Test data | Expected result |
+|---------|-------|--------------|-------|-----------|-----------------|
+| TC_CHK_001 | Verify applying a valid coupon at checkout | User is logged in, the cart total is ₹1,000, and coupon SAVE10 (10% off) is active. | 1. Open the cart.<br>2. Click **Checkout**.<br>3. Enter coupon code SAVE10.<br>4. Click **Apply**. | Coupon: `SAVE10` | A discount of ₹100 is applied, and the total becomes ₹900 (assuming no tax or delivery charge). |
+| TC_CHK_002 | Verify error message when a required address field is empty | User is logged in, has an item in the cart, and has no saved address. | 1. Open the cart.<br>2. Click **Checkout**.<br>3. Fill in all address fields except PIN code.<br>4. Click **Continue**. | Name: Test User<br>Phone: 9999999999<br>Address: 12 Test Street<br>City: Pune<br>PIN code: blank | "Enter PIN code" is shown, and the user stays on the address page. |
+| TC_CHK_003 | Verify payment fails with an expired card | User is logged in, has an item in the cart and a saved address, and the site uses a test payment gateway. | 1. Open the cart and click **Checkout**.<br>2. Select the saved address.<br>3. Select **Card** as the payment method.<br>4. Enter the card details.<br>5. Click **Pay**. | Test card number from the payment gateway<br>Expiry: 01/24<br>CVV: 123 | A "Card expired" message is shown, no money is deducted, and no order is created. |
 
 _______________________________________________________________________________________________________________________________________________
 
