@@ -1,3 +1,4 @@
+[test-cases.xlsx](https://github.com/user-attachments/files/37058479/test-cases.xlsx)
 # Exploratory testing, 30 test cases
 
 ## Manual, UI and exploratory testing
