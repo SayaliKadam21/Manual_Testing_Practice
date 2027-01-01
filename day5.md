@@ -13,6 +13,31 @@ ________________________________________________________________________________
 
 ## Bug life cycle, severity and priority
 1. Draw the bug life cycle, including rejected and reopened.
+          
+     New 
+      │
+      ▼
+  Assigned  ───►   Rejected / Duplicate / Deferred     ───┐
+      │                                                   │
+      ▼                                                   │
+    Open                                                  │
+      │                                                   │
+      ▼                                                   │
+   Fixed                                                  │
+      │                                                   │
+      ▼                                                   │
+   Retest  ───────► (Failed) ──► [ Reopened ] ──► (Back to Assigned)
+      │
+   (Passed)
+      │
+      ▼
+   Verified 
+      │
+      ▼
+    Closed  ◄────────────────────────────────────────────┘
+
+
+
 2. Give one example for each: high/high, high/low, low/high, low/low (severity/priority).
 3. Write one bug report: title, steps, expected, actual, severity, priority, screenshot.
 ____________________________________________________________________________________________________________________________________________
